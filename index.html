@@ -16,15 +16,26 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body { min-height: 100%; }
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
 
     body {
+      min-height: 100%;
       background-color: #141414;
       font-family: 'Inter', sans-serif;
     }
 
     /* ============================================================
        FULL-SCREEN VIDEO HERO
+       Layering (bottom → top):
+         1. .hero background            (radial gradient — darkest base)
+         2. .hero__fallback-svg         (inline SVG illustration)
+         3. .hero__fallback-img         (landing image.jpg)
+         4. .hero__video                (fades in once ready)
+         5. .hero__scrim                (readability gradient)
+         6. .logo-lockup                (wordmark)
        ============================================================ */
     .hero {
       position: relative;
@@ -39,6 +50,42 @@
       background: radial-gradient(ellipse at 50% 45%, #3b251b 0%, #141414 72%);
     }
 
+    /* ---------- Layer 2: default SVG illustration ---------- */
+    .hero__fallback-svg {
+      position: absolute;
+      inset: 0;
+      z-index: -4;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero__fallback-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ---------- Layer 3: landing image.jpg fallback ---------- */
+    .hero__fallback-img {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* If the image fails to load, hide it completely so the SVG
+       illustration (layer 2) shows through — no broken image icon. */
+    .hero__fallback-img.is-missing {
+      display: none;
+    }
+
+    /* ---------- Layer 4: the video ---------- */
     .hero__video {
       position: absolute;
       inset: 0;
@@ -47,8 +94,17 @@
       height: 100%;
       object-fit: cover;
       object-position: center 28%;
+      /* Hidden until the video is actually ready to play.
+         The fallback layers behind it remain visible the whole time. */
+      opacity: 0;
+      transition: opacity 0.6s ease;
     }
 
+    .hero__video.is-ready {
+      opacity: 1;
+    }
+
+    /* Soft cinematic shading keeps the translucent wordmark legible */
     .hero__scrim {
       position: absolute;
       inset: 0;
@@ -70,6 +126,7 @@
         );
     }
 
+    /* Transparent logo container — no background image or card fill */
     .logo-lockup {
       background: transparent;
       display: flex;
@@ -81,6 +138,7 @@
       padding: 20px 28px;
     }
 
+    /* 8-ray sparkle icon matching the reference image */
     .sparkle {
       width: 58px;
       height: 58px;
@@ -98,6 +156,7 @@
       stroke-linecap: round;
     }
 
+    /* Wordmark: calligraphic swash S + wide high-contrast serif "hine" */
     .wordmark {
       display: inline-flex;
       align-items: baseline;
@@ -144,7 +203,12 @@
     }
 
     @media (max-width: 600px) {
-      .hero__video { object-position: center 40%; }
+      /* Keep the fallback image aligned with the video's mobile crop */
+      .hero__video,
+      .hero__fallback-img {
+        object-position: center 40%;
+      }
+
       .hero__scrim {
         background:
           linear-gradient(
@@ -222,7 +286,7 @@
       border-radius: 50%;
     }
 
-    /* CONTACT US — opens WhatsApp chat with SHINE */
+    /* CONTACT US — scrolls down to the SHINE +251979409131 section */
     .contact {
       font-size: clamp(11px, 1.1vw, 15px);
       font-weight: 700;
@@ -414,12 +478,22 @@
       gap: clamp(48px, 5.2vw, 104px);
     }
 
-    .testimonial-scroller { position: relative; }
+    /* ---------- Scroll-driven testimonial wrapper ---------- */
+    .testimonial-scroller {
+      position: relative;
+      --t-step: 34svh;
+    }
 
-    @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    @media (max-width: 900px) {
+      .testimonial-scroller { --t-step: 28svh; }
+    }
+
+    /* Pin the testimonial while the user scrolls through it.
+       Works on ALL sizes unless the user asked for reduced motion. */
+    @media (prefers-reduced-motion: no-preference) {
       .testimonial-scroller {
         height: calc(100vh + (var(--testimonial-steps, 6) * 34vh));
-        height: calc(100svh + (var(--testimonial-steps, 6) * 34svh));
+        height: calc(100svh + (var(--testimonial-steps, 6) * var(--t-step, 34svh)));
       }
 
       .testimonial-scroller .community__testimonials {
@@ -430,26 +504,29 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding-block: clamp(20px, 4vh, 56px);
+        padding-block: clamp(14px, 3vh, 48px);
       }
     }
 
-    .community__testimonials { text-align: center; }
+    /* ---------- Testimonials ---------- */
+    .community__testimonials {
+      text-align: center;
+    }
 
     .community__title {
-      font-size: clamp(26px, 3vw, 44px);
+      font-size: clamp(28px, 3.6vw, 58px);
       font-weight: 700;
       color: #1c1c1c;
       letter-spacing: -0.3px;
-      margin-bottom: clamp(10px, 1vw, 16px);
+      margin-bottom: clamp(10px, 1vw, 18px);
     }
 
     .community__subtitle {
-      font-size: clamp(13px, 1.15vw, 16px);
+      font-size: clamp(14px, 1.25vw, 18px);
       line-height: 1.7;
       color: #8c95a8;
-      max-width: 56ch;
-      margin: 0 auto clamp(28px, 3vw, 52px);
+      max-width: 62ch;
+      margin: 0 auto clamp(30px, 3.4vw, 64px);
       font-weight: 500;
     }
 
@@ -457,15 +534,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(20px, 3vw, 48px);
-      max-width: 1080px;
+      gap: clamp(24px, 3.4vw, 60px);
+      max-width: 1480px;
       margin-inline: auto;
       text-align: left;
     }
 
+    /* Left Avatar Cluster — big on desktop, scales with viewport */
     .avatar-cluster {
       position: relative;
-      width: clamp(240px, 32vw, 400px);
+      width: clamp(300px, 40vw, 580px);
       aspect-ratio: 295 / 235;
       flex-shrink: 0;
       user-select: none;
@@ -479,7 +557,7 @@
       width: 39.32%;
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 1.5px solid var(--gold-border);
+      border: clamp(1.5px, 0.18vw, 2.5px) solid var(--gold-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -490,14 +568,17 @@
 
     .avatar-main-ring:hover { transform: translate(-50%, -50%) scale(1.03); }
 
+    /* ---------- AVATAR PLACEHOLDER + LOAD FADE ----------
+       The container shows a soft silhouette placeholder by default.
+       The real <img> starts invisible and fades in once loaded.       */
     .avatar-main {
       width: 87.93%;
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 2.5px solid #ffffff;
+      border: clamp(2.5px, 0.3vw, 4px) solid #ffffff;
       overflow: hidden;
-      box-shadow: 0 8px 22px rgba(180, 140, 40, 0.18);
-      background: #e5d8cc;
+      box-shadow: 0 12px 32px rgba(180, 140, 40, 0.22);
+      background: #e5d8cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='16' fill='%23c9b9a5'/%3E%3Cpath d='M20 82c0-16 13-28 30-28s30 12 30 28v18H20z' fill='%23c9b9a5'/%3E%3C/svg%3E") center 55% / 62% no-repeat;
       cursor: pointer;
       transition: transform 0.3s ease, opacity 0.25s ease;
     }
@@ -508,6 +589,13 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .avatar-main img.loaded,
+    .avatar-mini img.loaded {
+      opacity: 1;
     }
 
     .avatar-mini {
@@ -515,9 +603,9 @@
       aspect-ratio: 1;
       border-radius: 50%;
       overflow: hidden;
-      border: 2.2px solid #ffffff;
-      box-shadow: 0 6px 14px rgba(40, 50, 80, 0.13);
-      background: #f4efe9;
+      border: clamp(2px, 0.24vw, 3.5px) solid #ffffff;
+      box-shadow: 0 8px 18px rgba(40, 50, 80, 0.15);
+      background: #f4efe9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='16' fill='%23c9b9a5'/%3E%3Cpath d='M20 82c0-16 13-28 30-28s30 12 30 28v18H20z' fill='%23c9b9a5'/%3E%3C/svg%3E") center 55% / 62% no-repeat;
       cursor: pointer;
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, opacity 0.25s ease;
       z-index: 2;
@@ -525,31 +613,33 @@
 
     .avatar-mini:hover {
       transform: scale(1.13);
-      box-shadow: 0 8px 18px var(--gold-shadow);
+      box-shadow: 0 10px 22px var(--gold-shadow);
     }
 
     .avatar-mini.active-mini {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25);
     }
 
+    /* Mini Avatar Positions — percentages of the cluster box */
     .mini-1 { width: 13.56%; top: 4.26%;  left: 23.05%; }
     .mini-2 { width: 11.86%; top: 8.51%;  right: 27.12%; }
     .mini-3 { width: 14.24%; top: 33.19%; left: 3.39%; }
     .mini-4 { width: 12.88%; bottom: 13.62%; left: 25.09%; }
     .mini-5 { width: 12.54%; bottom: 17.02%; right: 21.70%; }
 
+    /* Vertical Dots Indicator (desktop) */
     .slider-dots {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(5px, 0.5vw, 8px);
+      gap: clamp(6px, 0.6vw, 10px);
       flex-shrink: 0;
     }
 
     .slider-dots span {
-      width: clamp(5px, 0.45vw, 7px);
-      height: clamp(5px, 0.45vw, 7px);
+      width: clamp(6px, 0.6vw, 9px);
+      height: clamp(6px, 0.6vw, 9px);
       border-radius: 50%;
       background: #c8d0e2;
       display: block;
@@ -558,22 +648,23 @@
     }
 
     .slider-dots span.active {
-      height: clamp(14px, 1.2vw, 20px);
-      border-radius: 4px;
+      height: clamp(18px, 1.7vw, 28px);
+      border-radius: 5px;
       background: var(--gold);
     }
 
+    /* Right Quote Card */
     .quote-card-wrapper {
       position: relative;
       flex: 1;
-      max-width: 460px;
+      max-width: 680px;
     }
 
     .quote-mark {
       position: absolute;
-      top: clamp(-26px, -1.8vw, -18px);
-      right: clamp(16px, 1.6vw, 28px);
-      width: clamp(36px, 4vw, 56px);
+      top: clamp(-30px, -2vw, -20px);
+      right: clamp(18px, 1.8vw, 32px);
+      width: clamp(44px, 5vw, 76px);
       height: auto;
       z-index: 3;
       pointer-events: none;
@@ -581,9 +672,9 @@
 
     .quote-card {
       background: #ffffff;
-      border-radius: clamp(10px, 1vw, 16px);
-      padding: clamp(20px, 2.2vw, 32px) clamp(22px, 2.4vw, 36px) clamp(22px, 2.4vw, 36px);
-      box-shadow: 0 12px 32px rgba(50, 60, 100, 0.06);
+      border-radius: clamp(12px, 1.2vw, 22px);
+      padding: clamp(26px, 2.6vw, 44px) clamp(26px, 2.8vw, 46px) clamp(28px, 2.8vw, 46px);
+      box-shadow: 0 16px 40px rgba(50, 60, 100, 0.07);
       border: 1px solid #f2f4fa;
       position: relative;
       z-index: 2;
@@ -596,21 +687,21 @@
     }
 
     .customer-name {
-      font-size: clamp(15px, 1.3vw, 19px);
+      font-size: clamp(19px, 1.8vw, 28px);
       font-weight: 700;
       color: #1c1c1c;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .customer-role {
-      font-size: clamp(12px, 1vw, 14px);
+      font-size: clamp(13px, 1.15vw, 17px);
       font-weight: 600;
       color: #3b4254;
-      margin-bottom: clamp(10px, 1vw, 16px);
+      margin-bottom: clamp(12px, 1.2vw, 20px);
     }
 
     .customer-text {
-      font-size: clamp(13.5px, 1.15vw, 17px);
+      font-size: clamp(15px, 1.3vw, 19px);
       line-height: 1.72;
       color: #7f889b;
       font-weight: 500;
@@ -731,11 +822,13 @@
 
     /* ============================================================
        BRAND CLOSING — SOAP SHINE
+       The id="shine-contact" is the scroll target for CONTACT US.
        ============================================================ */
     .brand-closing {
       display: flex;
       flex-direction: column;
       width: 100%;
+      scroll-margin-top: clamp(16px, 4vw, 48px);
     }
 
     .brand-closing__top {
@@ -907,17 +1000,48 @@
       .blob-svg { max-width: clamp(280px, 50vw, 420px); }
       .sec-shea .script-accent { margin-left: 0.6em; }
 
-      .community__subtitle { margin-bottom: clamp(24px, 4vw, 40px); }
-
+      /* Testimonial — stack: portrait cluster, then quote card, then dots */
       .testimonial-layout {
         flex-direction: column;
-        gap: clamp(24px, 4vw, 36px);
+        gap: clamp(18px, 3vw, 28px);
         max-width: 560px;
       }
 
-      .avatar-cluster { width: clamp(240px, 62vw, 340px); }
-      .slider-dots { display: none; }
-      .quote-card-wrapper { max-width: 100%; width: 100%; }
+      .avatar-cluster {
+        width: clamp(220px, 60vw, 320px);
+        order: 1;
+      }
+
+      .quote-card-wrapper {
+        max-width: 100%;
+        width: 100%;
+        order: 2;
+      }
+
+      /* Show the same dots from the laptop view, but as a horizontal
+         row under the quote card so they fit the stacked layout. */
+      .slider-dots {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        order: 3;
+        margin-top: 2px;
+      }
+
+      .slider-dots span {
+        width: 8px;
+        height: 8px;
+      }
+
+      .slider-dots span.active {
+        width: 24px;
+        height: 8px;
+        border-radius: 4px;
+      }
+
+      .community__subtitle { margin-bottom: clamp(16px, 2.6vw, 28px); }
 
       .faq-section {
         grid-template-columns: minmax(0, 1fr);
@@ -944,14 +1068,75 @@
       .benefit__text { max-width: none; margin-inline: 0; }
       .blob-svg { max-width: 280px; }
       .body-copy { max-width: none; }
-      .testimonial-layout { max-width: 100%; }
-      .avatar-cluster { width: min(78vw, 320px); }
+
+      /* Keep the pinned testimonial compact enough to fit a phone screen */
+      .community__title { font-size: 26px; margin-bottom: 8px; }
+      .community__subtitle {
+        font-size: 12.5px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+      .avatar-cluster { width: min(72vw, 300px); }
+      .quote-card { padding: 18px 20px; border-radius: 16px; }
+      .customer-name { font-size: 16px; }
+      .customer-role { font-size: 12px; margin-bottom: 8px; }
+      .customer-text { font-size: 13px; line-height: 1.65; }
+      .quote-mark { width: 34px; top: -18px; }
+    }
+
+    /* Respect users who prefer reduced motion: jump instantly */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
   <main class="hero">
+
+    <!-- Layer 2: default SVG illustration (always visible behind fallback image) -->
+    <div class="hero__fallback-svg" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroGlow" cx="50%" cy="45%" r="45%">
+            <stop offset="0%" stop-color="#d4af37" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="800" cy="405" r="360" fill="url(#heroGlow)"/>
+        <g stroke="#d4af37" stroke-width="2.5" opacity="0.25" stroke-linecap="round">
+          <line x1="800" y1="130" x2="800" y2="230"/>
+          <line x1="800" y1="580" x2="800" y2="680"/>
+          <line x1="530" y1="405" x2="630" y2="405"/>
+          <line x1="970" y1="405" x2="1070" y2="405"/>
+          <line x1="608" y1="213" x2="679" y2="284"/>
+          <line x1="921" y1="526" x2="992" y2="597"/>
+          <line x1="992" y1="213" x2="921" y2="284"/>
+          <line x1="679" y1="526" x2="608" y2="597"/>
+        </g>
+        <g fill="#ffffff">
+          <circle cx="350" cy="280" r="46" opacity="0.04"/>
+          <circle cx="1210" cy="580" r="70" opacity="0.03"/>
+          <circle cx="280" cy="680" r="30" opacity="0.05"/>
+          <circle cx="1320" cy="240" r="42" opacity="0.04"/>
+          <circle cx="1050" cy="180" r="20" opacity="0.05"/>
+          <circle cx="480" cy="760" r="24" opacity="0.04"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Layer 3: landing image.jpg fallback (hidden if it fails to load) -->
+    <img
+      class="hero__fallback-img"
+      src="assets/landing%20image.jpg"
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+      decoding="async"
+      onerror="this.classList.add('is-missing')"
+    >
+
+    <!-- Layer 4: the video — fades in once ready -->
     <video
       class="hero__video"
       autoplay
@@ -1019,8 +1204,7 @@
           </div>
           <span>SHINE</span>
         </div>
-        <!-- CONTACT US → opens WhatsApp chat with SHINE +251979409131 -->
-        <a href="https://wa.me/251979409131" class="contact" target="_blank" rel="noopener noreferrer" aria-label="Contact SHINE on WhatsApp">CONTACT US</a>
+        <a href="#shine-contact" class="contact" aria-label="Jump to contact SHINE">CONTACT US</a>
       </header>
 
       <!-- ROW 1: Shea Butter Soap -->
@@ -1169,21 +1353,21 @@
           <div class="community__testimonials">
             <h2 class="community__title">What Our Customers Say</h2>
             <p class="community__subtitle">
-              Discover authentic stories from our community across Ethiopia—scroll through the portraits or click any customer to read their experience with our natural handmade skincare.
+              Discover authentic stories from our community across Ethiopia—scroll through the portraits to read their experience with our natural handmade skincare.
             </p>
 
             <div class="testimonial-layout">
               <div class="avatar-cluster" id="avatarCluster">
                 <div class="avatar-main-ring">
                   <div class="avatar-main" id="mainAvatar" title="Click to view next customer">
-                    <img id="mainAvatarImg" src="" alt="Featured Ethiopian Customer">
+                    <img id="mainAvatarImg" alt="Featured Ethiopian Customer">
                   </div>
                 </div>
-                <div class="avatar-mini mini-1" data-index="1" title="Dawit Tesfaye"><img src="" alt="Dawit Tesfaye"></div>
-                <div class="avatar-mini mini-2" data-index="2" title="Hana Girma"><img src="" alt="Hana Girma"></div>
-                <div class="avatar-mini mini-3" data-index="3" title="Yonas Alemu"><img src="" alt="Yonas Alemu"></div>
-                <div class="avatar-mini mini-4" data-index="4" title="Bethlehem Tadesse"><img src="" alt="Bethlehem Tadesse"></div>
-                <div class="avatar-mini mini-5" data-index="5" title="Abel Kebede"><img src="" alt="Abel Kebede"></div>
+                <div class="avatar-mini mini-1" data-index="1" title="Dawit Tesfaye"><img alt="Dawit Tesfaye"></div>
+                <div class="avatar-mini mini-2" data-index="2" title="Hana Girma"><img alt="Hana Girma"></div>
+                <div class="avatar-mini mini-3" data-index="3" title="Yonas Alemu"><img alt="Yonas Alemu"></div>
+                <div class="avatar-mini mini-4" data-index="4" title="Bethlehem Tadesse"><img alt="Bethlehem Tadesse"></div>
+                <div class="avatar-mini mini-5" data-index="5" title="Abel Kebede"><img alt="Abel Kebede"></div>
               </div>
 
               <div class="slider-dots" id="sliderDots" aria-label="Customer slides">
@@ -1196,7 +1380,7 @@
               </div>
 
               <div class="quote-card-wrapper">
-                <svg class="quote-mark" viewBox="0 0 52 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="quote-mark" viewBox="0 0 52 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M11.5 4C5.2 8.4 1.5 15.6 1.5 24.2C1.5 33.4 7.2 39 14.8 39C20.8 39 25.2 34.8 25.2 29.1C25.2 23.6 21.3 19.8 16.2 19.8C15.1 19.8 14.1 20 13.4 20.3C14.2 14.2 18.1 8.8 23.4 5.4L11.5 4ZM36.8 4C30.5 8.4 26.8 15.6 26.8 24.2C26.8 33.4 32.5 39 40.1 39C46.1 39 50.5 34.8 50.5 29.1C50.5 23.6 46.6 19.8 41.5 19.8C40.4 19.8 39.4 20 38.7 20.3C39.5 14.2 43.4 8.8 48.7 5.4L36.8 4Z" fill="#D4AF37"/>
                 </svg>
 
@@ -1313,8 +1497,8 @@
 
       <footer class="poster-footer">NATURAL SOAP COLLECTION</footer>
 
-      <!-- BRAND CLOSING: SOAP SHINE -->
-      <section class="brand-closing" aria-label="Soap Shine">
+      <!-- BRAND CLOSING: SOAP SHINE — this is the scroll target -->
+      <section class="brand-closing" id="shine-contact" aria-label="Soap Shine contact">
         <div class="brand-closing__top">
           <div class="spark-icon" aria-label="Shine Icon">
             <svg viewBox="0 0 24 24">
@@ -1324,7 +1508,6 @@
           <div class="brand-closing__line"></div>
         </div>
 
-        <!-- Contact CTA — opens WhatsApp chat with SHINE +251979409131 -->
         <nav class="brand-nav">
           <a href="https://wa.me/251979409131" class="brand-nav__item brand-nav__item--contact" target="_blank" rel="noopener noreferrer">SHINE +251979409131</a>
         </nav>
@@ -1362,156 +1545,80 @@
   </section>
 
   <script>
+    /* ============================================================
+       HERO VIDEO FALLBACK
+       - The video starts hidden (opacity: 0) via CSS.
+       - Once the video is genuinely ready (loadeddata / canplay),
+         we add `.is-ready` and it fades in over the fallback layers.
+       - If the video errors, `.is-ready` is never added, so the
+         fallback image (or SVG) stays visible — no broken media.
+       ============================================================ */
+    (function initHeroVideoFallback() {
+      const video = document.querySelector('.hero__video');
+      if (!video) return;
+
+      const revealVideo = () => video.classList.add('is-ready');
+
+      // If the browser already has enough data (cached, or loaded before
+      // this script ran), reveal immediately so there is no delay.
+      if (video.readyState >= 2) {
+        revealVideo();
+      } else {
+        // `loadeddata` = first frame available → safe to show.
+        // `canplay` = enough data to play → backup in case loadeddata
+        // was missed or fired in a different order.
+        video.addEventListener('loadeddata', revealVideo, { once: true });
+        video.addEventListener('canplay', revealVideo, { once: true });
+      }
+
+      // If the video fails entirely, ensure it stays hidden so the
+      // fallback image/SVG remains visible.
+      video.addEventListener('error', () => {
+        video.classList.remove('is-ready');
+      }, { once: true });
+    })();
+
+    /* ============================================================
+       TESTIMONIAL CAROUSEL + SCROLL SWITCHING
+       ============================================================ */
     const customers = [
       {
         name: "Selamawit Bekele",
         role: "Influencer, Addis Ababa",
         text: "The natural skincare routine completely transformed my skin in just two weeks. Living in Addis Ababa, this blend of pure Ethiopian honey and shea butter feels like home—gentle, authentic, and deeply nourishing.",
-        skin: "#8d5524", skinLight: "#b87b4c", skinDark: "#603718",
-        bg1: "#f6e5d3", bg2: "#e6c4a6", garment: "#ffffff", garmentAccent: "#d48c46",
-        hairStyle: "habesha_braids"
+        image: "assets/selamwait.jpg"
       },
       {
         name: "Dawit Tesfaye",
         role: "Skincare Enthusiast, Bahir Dar",
         text: "Finding clean, chemical-free products that suit my daily routine has never been easier. Every bar lathers richly without stripping moisture, and the earthy aroma is simply refreshing.",
-        skin: "#6b3e26", skinLight: "#96603c", skinDark: "#472615",
-        bg1: "#dce7f2", bg2: "#b9cfe4", garment: "#2f4858", garmentAccent: "#e0a96d",
-        hairStyle: "short_curls"
+        image: "assets/dawit.jpg"
       },
       {
         name: "Hana Girma",
         role: "Holistic Esthetician, Addis Ababa",
         text: "As an esthetician, I recommend these handcrafted soaps to clients with sensitive skin. The cold-pressed oils and botanical extracts leave the skin barrier balanced and glowing.",
-        skin: "#754325", skinLight: "#a36945", skinDark: "#4e2913",
-        bg1: "#eadff5", bg2: "#cfbae6", garment: "#476a4e", garmentAccent: "#f2d388",
-        hairStyle: "afro_puff"
+        image: "assets/hana.jpg"
       },
       {
         name: "Yonas Alemu",
         role: "Product Designer, Hawassa",
         text: "The attention to detail in both the formula and eco-friendly packaging is remarkable. It proves that modern Ethiopian craftsmanship can lead the way in sustainable wellness.",
-        skin: "#7d4a29", skinLight: "#ad724b", skinDark: "#522d16",
-        bg1: "#f2e6d8", bg2: "#d9bfa3", garment: "#3b4d61", garmentAccent: "#c99b68",
-        hairStyle: "fade_top"
+        image: "assets/yonas.jpg"
       },
       {
         name: "Bethlehem Tadesse",
         role: "Wellness Blogger, Gondar",
         text: "From the rich coffee-infused scrub to the calming chamomile bars, each product feels thoughtfully made. My evening self-care ritual has never felt this luxurious.",
-        skin: "#9a6239", skinLight: "#c68b5e", skinDark: "#6b3e1f",
-        bg1: "#fce6e2", bg2: "#ecc0b8", garment: "#fbfaf8", garmentAccent: "#c88a3b",
-        hairStyle: "headwrap"
+        image: "assets/bethelem.jpg"
       },
       {
         name: "Abel Kebede",
         role: "Natural Spa Founder, Mekelle",
         text: "We switched our entire boutique spa line to these natural soaps. Guests constantly praise how soft and hydrated their skin feels after every single treatment.",
-        skin: "#66391f", skinLight: "#8f5938", skinDark: "#422210",
-        bg1: "#e2efe6", bg2: "#bfd9c7", garment: "#d8cfc2", garmentAccent: "#7a5230",
-        hairStyle: "textured_crop"
+        image: "assets/abel.jpg"
       }
     ];
-
-    function buildEthiopianPortrait(c) {
-      let hairAndAccessories = "";
-
-      if (c.hairStyle === "habesha_braids") {
-        hairAndAccessories = `
-          <path d="M78 165 C65 115, 85 68, 160 68 C235 68, 255 115, 242 165 C235 130, 218 108, 198 105 C180 90, 140 90, 122 105 C102 108, 85 130, 78 165 Z" fill="#1e1410"/>
-          <path d="M95 112 C82 145, 86 185, 96 212" stroke="#1e1410" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <path d="M225 112 C238 145, 234 185, 224 212" stroke="#1e1410" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <path d="M112 92 Q160 78 208 92" stroke="#e4b34b" stroke-width="4" fill="none" stroke-dasharray="6 4"/>
-          <circle cx="96" cy="188" r="5" fill="#e8b948"/>
-          <circle cx="224" cy="188" r="5" fill="#e8b948"/>
-          <path d="M105 236 Q160 272 215 236 L238 300 L82 300 Z" fill="#ffffff"/>
-          <path d="M112 242 Q160 268 208 242" stroke="${c.garmentAccent}" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
-        `;
-      } else if (c.hairStyle === "short_curls") {
-        hairAndAccessories = `
-          <path d="M92 132 C88 88, 122 66, 160 66 C198 66, 232 88, 228 132 C222 104, 196 92, 160 92 C124 92, 98 104, 92 132 Z" fill="#1b1310"/>
-          <circle cx="105" cy="92" r="14" fill="#1b1310"/>
-          <circle cx="130" cy="76" r="16" fill="#1b1310"/>
-          <circle cx="160" cy="70" r="17" fill="#1b1310"/>
-          <circle cx="190" cy="76" r="16" fill="#1b1310"/>
-          <circle cx="215" cy="92" r="14" fill="#1b1310"/>
-          <path d="M125 202 Q160 228 195 202 Q180 222 160 222 Q140 222 125 202 Z" fill="#1b1310" opacity="0.75"/>
-          <path d="M102 236 L160 268 L218 236 L238 300 L82 300 Z" fill="${c.garment}"/>
-          <path d="M136 246 L160 274 L184 246" stroke="${c.garmentAccent}" stroke-width="3" fill="none"/>
-        `;
-      } else if (c.hairStyle === "afro_puff") {
-        hairAndAccessories = `
-          <circle cx="160" cy="118" r="78" fill="#1a120f"/>
-          <circle cx="98" cy="145" r="34" fill="#1a120f"/>
-          <circle cx="222" cy="145" r="34" fill="#1a120f"/>
-          <circle cx="160" cy="148" r="58" fill="${c.skin}"/>
-          <circle cx="94" cy="192" r="10" stroke="#eab949" stroke-width="3.5" fill="none"/>
-          <circle cx="226" cy="192" r="10" stroke="#eab949" stroke-width="3.5" fill="none"/>
-          <path d="M100 236 Q160 268 220 236 L242 300 L78 300 Z" fill="${c.garment}"/>
-          <path d="M122 246 Q160 268 198 246" stroke="${c.garmentAccent}" stroke-width="4" fill="none"/>
-        `;
-      } else if (c.hairStyle === "fade_top") {
-        hairAndAccessories = `
-          <path d="M96 128 C94 88, 124 68, 160 68 C196 68, 226 88, 224 128 C216 102, 192 92, 160 92 C128 92, 104 102, 96 128 Z" fill="#16100e"/>
-          <path d="M108 82 C128 68, 192 68, 212 82" stroke="#16100e" stroke-width="14" stroke-linecap="round"/>
-          <path d="M100 236 L160 270 L220 236 L242 300 L78 300 Z" fill="${c.garment}"/>
-          <path d="M126 244 L160 276 L194 244" stroke="${c.garmentAccent}" stroke-width="3.5" fill="none"/>
-        `;
-      } else if (c.hairStyle === "headwrap") {
-        hairAndAccessories = `
-          <path d="M84 118 C92 64, 136 50, 166 50 C196 50, 232 68, 236 122 C222 96, 196 86, 160 86 C124 86, 98 96, 84 118 Z" fill="#faf6ef"/>
-          <path d="M88 112 Q160 76 232 112" stroke="${c.garmentAccent}" stroke-width="5" fill="none"/>
-          <path d="M96 95 Q160 62 224 95" stroke="#d9b36c" stroke-width="2.5" fill="none"/>
-          <path d="M102 236 Q160 274 218 236 L240 300 L80 300 Z" fill="#ffffff"/>
-          <path d="M110 242 Q160 268 210 242" stroke="${c.garmentAccent}" stroke-width="3.5" fill="none" stroke-dasharray="6 4"/>
-        `;
-      } else {
-        hairAndAccessories = `
-          <path d="M94 126 C92 86, 124 66, 160 66 C196 66, 228 86, 226 126 C218 98, 192 88, 160 88 C128 88, 102 98, 94 126 Z" fill="#18110e"/>
-          <path d="M104 236 L160 268 L216 236 L238 300 L82 300 Z" fill="${c.garment}"/>
-          <path d="M132 246 L160 272 L188 246" stroke="${c.garmentAccent}" stroke-width="3" fill="none"/>
-        `;
-      }
-
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
-          <defs>
-            <radialGradient id="bgGrad" cx="50%" cy="42%" r="65%">
-              <stop offset="0%" stop-color="${c.bg1}"/>
-              <stop offset="100%" stop-color="${c.bg2}"/>
-            </radialGradient>
-            <radialGradient id="skinGrad" cx="45%" cy="38%" r="60%">
-              <stop offset="0%" stop-color="${c.skinLight}"/>
-              <stop offset="65%" stop-color="${c.skin}"/>
-              <stop offset="100%" stop-color="${c.skinDark}"/>
-            </radialGradient>
-          </defs>
-          <rect width="320" height="320" fill="url(#bgGrad)"/>
-          ${hairAndAccessories}
-          <rect x="136" y="204" width="48" height="44" rx="16" fill="${c.skinDark}"/>
-          <ellipse cx="104" cy="162" rx="11" ry="18" fill="${c.skin}" transform="rotate(-8 104 162)"/>
-          <ellipse cx="216" cy="162" rx="11" ry="18" fill="${c.skin}" transform="rotate(8 216 162)"/>
-          <path d="M108 134 C108 92, 130 78, 160 78 C190 78, 212 92, 212 134 C212 182, 190 218, 160 220 C130 218, 108 182, 108 134 Z" fill="url(#skinGrad)"/>
-          <ellipse cx="130" cy="166" rx="14" ry="8" fill="#d96b52" opacity="0.22"/>
-          <ellipse cx="190" cy="166" rx="14" ry="8" fill="#d96b52" opacity="0.22"/>
-          <path d="M122 134 Q134 127 147 132" stroke="#1c120e" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <path d="M173 132 Q186 127 198 134" stroke="#1c120e" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <ellipse cx="135" cy="146" rx="8.5" ry="5.5" fill="#ffffff"/>
-          <circle cx="135" cy="146" r="4.8" fill="#2b170e"/>
-          <circle cx="133.5" cy="144.5" r="1.4" fill="#ffffff"/>
-          <ellipse cx="185" cy="146" rx="8.5" ry="5.5" fill="#ffffff"/>
-          <circle cx="185" cy="146" r="4.8" fill="#2b170e"/>
-          <circle cx="183.5" cy="144.5" r="1.4" fill="#ffffff"/>
-          <path d="M160 146 L156 169 Q160 174 164 169" stroke="${c.skinDark}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M143 186 Q160 198 177 186" stroke="#7a2e22" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <path d="M148 188 Q160 196 172 188" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <path d="M90 248 Q160 224 230 248 L250 320 L70 320 Z" fill="${c.garment}"/>
-          <path d="M114 236 Q160 266 206 236" stroke="${c.garmentAccent}" stroke-width="4" fill="none"/>
-        </svg>
-      `;
-
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg.trim());
-    }
 
     const mainAvatarImg = document.getElementById('mainAvatarImg');
     const miniAvatars = Array.from(document.querySelectorAll('.avatar-mini'));
@@ -1520,7 +1627,35 @@
     let slotOrder = [0, 1, 2, 3, 4, 5];
     let activeCustomerIndex = 0;
     let quoteTimer = null;
-    const portraitURIs = customers.map(c => buildEthiopianPortrait(c));
+
+    const portraitURIs = customers.map(c => c.image);
+
+    /* Placeholder-aware image loader.
+       - The <img> is hidden (opacity: 0) via CSS until it loads.
+       - The container behind it shows a silhouette placeholder.
+       - On successful load we add `.loaded`, which fades the real
+         photo in over the placeholder.
+       - On error we leave `.loaded` off, so the placeholder stays. */
+    function setAvatarImage(img, src, alt) {
+      img.alt = alt;
+
+      const currentSrc = img.getAttribute('src');
+      if (currentSrc === src) {
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.add('loaded');
+        }
+        return;
+      }
+
+      img.classList.remove('loaded');
+      img.onload = function () {
+        img.classList.add('loaded');
+      };
+      img.onerror = function () {
+        img.classList.remove('loaded');
+      };
+      img.src = src;
+    }
 
     function renderAvatars(newMainIndex) {
       activeCustomerIndex = newMainIndex;
@@ -1533,14 +1668,20 @@
       }
 
       const mainCustomerIdx = slotOrder[0];
-      mainAvatarImg.src = portraitURIs[mainCustomerIdx];
-      mainAvatarImg.alt = customers[mainCustomerIdx].name;
+      setAvatarImage(
+        mainAvatarImg,
+        portraitURIs[mainCustomerIdx],
+        customers[mainCustomerIdx].name
+      );
 
       miniAvatars.forEach((el, idx) => {
         const customerIdx = slotOrder[idx + 1];
         const img = el.querySelector('img');
-        img.src = portraitURIs[customerIdx];
-        img.alt = customers[customerIdx].name;
+        setAvatarImage(
+          img,
+          portraitURIs[customerIdx],
+          customers[customerIdx].name
+        );
         el.title = customers[customerIdx].name;
         el.dataset.index = customerIdx;
         el.classList.toggle('active-mini', customerIdx === activeCustomerIndex);
@@ -1584,12 +1725,11 @@
 
     renderAvatars(0);
 
-    /* ---------- Scroll-driven testimonial switching (desktop only) ---------- */
+    /* ---------- Scroll-driven testimonial switching (ALL sizes) ---------- */
     (function initScrollTestimonial() {
       const scroller = document.getElementById('testimonialScroller');
       if (!scroller) return;
 
-      const mqDesktop = window.matchMedia('(min-width: 901px)');
       const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       document.documentElement.style.setProperty('--testimonial-steps', customers.length);
@@ -1606,7 +1746,7 @@
       }
 
       function update() {
-        if (!mqDesktop.matches || mqReduced.matches) return;
+        if (mqReduced.matches) return;
         const idx = computeIndex();
         if (idx !== lastScrollIndex) {
           lastScrollIndex = idx;
@@ -1629,6 +1769,7 @@
       update();
     })();
 
+    /* ---------- FAQ accordion ---------- */
     const faqItems = document.querySelectorAll('.faq-item');
 
     function setAnswerHeight(item) {

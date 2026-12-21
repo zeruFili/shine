@@ -6,32 +6,26 @@
   <title>Shine — Organic Skincare</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Barlow+Condensed:wght@300;400;500;600&family=Cinzel+Decorative:wght@700;900&family=DM+Serif+Display&family=Inter:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Transparency level of the text (0 = invisible, 1 = solid white) */
       --text-alpha: 0.62;
       --text-color: rgba(255, 255, 255, var(--text-alpha));
+      --page-gutter: clamp(18px, 5vw, 96px);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html,
-    body {
-      min-height: 100%;
-    }
+    html, body { min-height: 100%; }
 
     body {
-      /* Dark canvas shows while the video loads or if it cannot play */
       background-color: #141414;
       font-family: 'Inter', sans-serif;
     }
 
-    /* Full-screen video hero */
+    /* ============================================================
+       FULL-SCREEN VIDEO HERO
+       ============================================================ */
     .hero {
       position: relative;
       isolation: isolate;
@@ -42,8 +36,7 @@
       min-height: 100svh;
       overflow: hidden;
       padding: 24px;
-      background:
-        radial-gradient(ellipse at 50% 45%, #3b251b 0%, #141414 72%);
+      background: radial-gradient(ellipse at 50% 45%, #3b251b 0%, #141414 72%);
     }
 
     .hero__video {
@@ -56,7 +49,6 @@
       object-position: center 28%;
     }
 
-    /* Soft cinematic shading keeps the translucent wordmark legible */
     .hero__scrim {
       position: absolute;
       inset: 0;
@@ -78,7 +70,6 @@
         );
     }
 
-    /* Transparent logo container — no background image or card fill */
     .logo-lockup {
       background: transparent;
       display: flex;
@@ -90,7 +81,6 @@
       padding: 20px 28px;
     }
 
-    /* 8-ray sparkle icon matching the reference image */
     .sparkle {
       width: 58px;
       height: 58px;
@@ -108,7 +98,6 @@
       stroke-linecap: round;
     }
 
-    /* Wordmark: calligraphic swash S + wide high-contrast serif "hine" */
     .wordmark {
       display: inline-flex;
       align-items: baseline;
@@ -119,7 +108,6 @@
       filter: drop-shadow(0 2px 22px rgba(0, 0, 0, 0.24));
     }
 
-    /* Custom calligraphic swash capital S (mimics the Amora capital A loop) */
     .swash-s {
       width: 0.72em;
       height: 1.12em;
@@ -129,32 +117,21 @@
       flex-shrink: 0;
     }
 
-    .swash-s svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
+    .swash-s svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .swash-s path { fill: currentColor; }
 
-    .swash-s path {
-      fill: currentColor;
-    }
-
-    /* "hine" in high-contrast wide serif */
     .wordmark-rest {
       font-family: 'DM Serif Display', Georgia, serif;
       font-weight: 400;
       font-size: clamp(64px, 14vw, 124px);
       letter-spacing: -0.025em;
       color: var(--text-color);
-      /* Slight optical widening to match the broad Amora letterforms */
       display: inline-block;
       transform: scaleX(1.06);
       transform-origin: left bottom;
       padding-right: 0.06em;
     }
 
-    /* "ORGANIC SKINCARE" subtitle */
     .subtitle {
       font-family: 'Inter', sans-serif;
       font-weight: 700;
@@ -162,15 +139,12 @@
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--text-color);
-      padding-left: 0.28em; /* optical centering for letter spacing */
+      padding-left: 0.28em;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.26);
     }
 
     @media (max-width: 600px) {
-      .hero__video {
-        object-position: center 40%;
-      }
-
+      .hero__video { object-position: center 40%; }
       .hero__scrim {
         background:
           linear-gradient(
@@ -187,6 +161,791 @@
             rgba(10, 7, 5, 0.02) 100%
           );
       }
+    }
+
+    /* ============================================================
+       SECTION BELOW THE VIDEO — full-bleed WHITE PAGE
+       ============================================================ */
+    .poster-section {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .poster {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1880px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(52px, 7vw, 128px);
+      padding:
+        clamp(28px, 3.6vw, 64px)
+        var(--page-gutter)
+        clamp(40px, 5vw, 88px);
+    }
+
+    /* ---------- Page header ---------- */
+    .poster-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(11px, 1.1vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #222;
+    }
+
+    .dots-icon {
+      display: grid;
+      grid-template-columns: repeat(3, 4px);
+      gap: 3px;
+    }
+
+    .dots-icon span {
+      width: 4px;
+      height: 4px;
+      background: #333;
+      border-radius: 50%;
+    }
+
+    /* CONTACT US — opens WhatsApp chat with SHINE */
+    .contact {
+      font-size: clamp(11px, 1.1vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #222;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .contact::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .contact:hover { color: #b8860b; }
+    .contact:hover::after { transform: scaleX(1); }
+
+    /* ---------- Benefit rows ---------- */
+    .benefit {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 4.5vw, 96px);
+    }
+
+    .benefit--flip .benefit__text { order: 2; }
+    .benefit--flip .benefit__art  { order: 1; }
+
+    .benefit__text { max-width: 720px; }
+
+    .benefit__art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .blob-svg {
+      width: 100%;
+      max-width: clamp(300px, 36vw, 680px);
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* ---------- Typography ---------- */
+    .script-accent {
+      font-family: 'Sacramento', cursive;
+      font-weight: 400;
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .heading-main {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: clamp(30px, 4.4vw, 60px);
+      line-height: 1.02;
+      letter-spacing: 0.5px;
+      color: #1c1c1c;
+      text-transform: uppercase;
+      margin-top: -0.12em;
+    }
+
+    .heading-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      font-size: clamp(18px, 2.8vw, 34px);
+      line-height: 1.15;
+      letter-spacing: 1.5px;
+      color: #b9b9b9;
+      text-transform: uppercase;
+      margin-top: 0.15em;
+    }
+
+    .body-copy {
+      font-size: clamp(14px, 2.1vw, 19px);
+      line-height: 1.72;
+      color: #454545;
+      font-weight: 500;
+      letter-spacing: 0.15px;
+      margin-top: clamp(14px, 1.6vw, 24px);
+      max-width: 64ch;
+    }
+
+    .body-copy + .body-copy { margin-top: clamp(10px, 1.1vw, 18px); }
+
+    .sec-shea .script-accent {
+      font-size: clamp(34px, 3.8vw, 62px);
+      color: #e7aa72;
+      margin-left: 1.15em;
+      margin-bottom: -0.28em;
+      transform: rotate(-4deg);
+    }
+
+    .foxpro-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .foxpro-row .heading-main { margin-top: 0; }
+
+    .foxpro-row .script-accent {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(32px, 3.5vw, 56px);
+      color: #e38d7d;
+      margin-left: -0.08em;
+      transform: translateY(0.18em) rotate(-3deg);
+    }
+
+    .subtitle-spaced {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      font-size: clamp(11px, 1.1vw, 15px);
+      letter-spacing: 0.22em;
+      color: #b8b8b8;
+      text-transform: uppercase;
+      margin-top: 0.55em;
+    }
+
+    .sec-coffee .script-accent {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(30px, 3.3vw, 52px);
+      color: #8b7cd8;
+      margin-left: -0.22em;
+      margin-bottom: -0.25em;
+      transform: rotate(-6deg);
+    }
+
+    .sec-coffee .heading-main { font-size: clamp(26px, 3vw, 46px); }
+    .sec-coffee .heading-sub  { font-size: clamp(17px, 2.4vw, 29px); letter-spacing: 1.2px; }
+
+    .order-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: clamp(20px, 2vw, 28px);
+      font-size: clamp(10px, 1vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #222;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .order-line {
+      width: clamp(30px, 3.4vw, 56px);
+      height: 1.5px;
+      background-color: #1c1c1c;
+      display: inline-block;
+    }
+
+    .poster-footer {
+      text-align: center;
+      font-size: clamp(10px, 1vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: #333;
+      text-transform: uppercase;
+      padding-top: clamp(20px, 3vw, 48px);
+      border-top: 1px solid #f0f0f3;
+    }
+
+    /* ============================================================
+       COMMUNITY — stories + FAQ
+       ============================================================ */
+    .community {
+      --gold: #d4af37;
+      --gold-deep: #b8860b;
+      --gold-soft: #fbf3d9;
+      --gold-border: #e2c56b;
+      --gold-shadow: rgba(212, 175, 55, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(48px, 5.2vw, 104px);
+    }
+
+    .testimonial-scroller { position: relative; }
+
+    @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+      .testimonial-scroller {
+        height: calc(100vh + (var(--testimonial-steps, 6) * 34vh));
+        height: calc(100svh + (var(--testimonial-steps, 6) * 34svh));
+      }
+
+      .testimonial-scroller .community__testimonials {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: clamp(20px, 4vh, 56px);
+      }
+    }
+
+    .community__testimonials { text-align: center; }
+
+    .community__title {
+      font-size: clamp(26px, 3vw, 44px);
+      font-weight: 700;
+      color: #1c1c1c;
+      letter-spacing: -0.3px;
+      margin-bottom: clamp(10px, 1vw, 16px);
+    }
+
+    .community__subtitle {
+      font-size: clamp(13px, 1.15vw, 16px);
+      line-height: 1.7;
+      color: #8c95a8;
+      max-width: 56ch;
+      margin: 0 auto clamp(28px, 3vw, 52px);
+      font-weight: 500;
+    }
+
+    .testimonial-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(20px, 3vw, 48px);
+      max-width: 1080px;
+      margin-inline: auto;
+      text-align: left;
+    }
+
+    .avatar-cluster {
+      position: relative;
+      width: clamp(240px, 32vw, 400px);
+      aspect-ratio: 295 / 235;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .avatar-main-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 39.32%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.5);
+      z-index: 4;
+      transition: transform 0.3s ease;
+    }
+
+    .avatar-main-ring:hover { transform: translate(-50%, -50%) scale(1.03); }
+
+    .avatar-main {
+      width: 87.93%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(180, 140, 40, 0.18);
+      background: #e5d8cc;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.25s ease;
+    }
+
+    .avatar-main img,
+    .avatar-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-mini {
+      position: absolute;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.2px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(40, 50, 80, 0.13);
+      background: #f4efe9;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    .avatar-mini:hover {
+      transform: scale(1.13);
+      box-shadow: 0 8px 18px var(--gold-shadow);
+    }
+
+    .avatar-mini.active-mini {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
+    }
+
+    .mini-1 { width: 13.56%; top: 4.26%;  left: 23.05%; }
+    .mini-2 { width: 11.86%; top: 8.51%;  right: 27.12%; }
+    .mini-3 { width: 14.24%; top: 33.19%; left: 3.39%; }
+    .mini-4 { width: 12.88%; bottom: 13.62%; left: 25.09%; }
+    .mini-5 { width: 12.54%; bottom: 17.02%; right: 21.70%; }
+
+    .slider-dots {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(5px, 0.5vw, 8px);
+      flex-shrink: 0;
+    }
+
+    .slider-dots span {
+      width: clamp(5px, 0.45vw, 7px);
+      height: clamp(5px, 0.45vw, 7px);
+      border-radius: 50%;
+      background: #c8d0e2;
+      display: block;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .slider-dots span.active {
+      height: clamp(14px, 1.2vw, 20px);
+      border-radius: 4px;
+      background: var(--gold);
+    }
+
+    .quote-card-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 460px;
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: clamp(-26px, -1.8vw, -18px);
+      right: clamp(16px, 1.6vw, 28px);
+      width: clamp(36px, 4vw, 56px);
+      height: auto;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .quote-card {
+      background: #ffffff;
+      border-radius: clamp(10px, 1vw, 16px);
+      padding: clamp(20px, 2.2vw, 32px) clamp(22px, 2.4vw, 36px) clamp(22px, 2.4vw, 36px);
+      box-shadow: 0 12px 32px rgba(50, 60, 100, 0.06);
+      border: 1px solid #f2f4fa;
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .quote-card.switching {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .customer-name {
+      font-size: clamp(15px, 1.3vw, 19px);
+      font-weight: 700;
+      color: #1c1c1c;
+      margin-bottom: 3px;
+    }
+
+    .customer-role {
+      font-size: clamp(12px, 1vw, 14px);
+      font-weight: 600;
+      color: #3b4254;
+      margin-bottom: clamp(10px, 1vw, 16px);
+    }
+
+    .customer-text {
+      font-size: clamp(13.5px, 1.15vw, 17px);
+      line-height: 1.72;
+      color: #7f889b;
+      font-weight: 500;
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq-section {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      align-items: start;
+      gap: clamp(28px, 4.5vw, 96px);
+      text-align: left;
+    }
+
+    .faq-left { padding-top: 4px; }
+
+    .faq-title {
+      font-size: clamp(24px, 2.8vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1c1c1c;
+      margin-bottom: clamp(10px, 1vw, 16px);
+      letter-spacing: -0.2px;
+    }
+
+    .faq-subtitle {
+      font-size: clamp(13px, 1.1vw, 15.5px);
+      line-height: 1.7;
+      color: #8c95a8;
+      font-weight: 500;
+      max-width: 44ch;
+    }
+
+    .faq-illustration {
+      margin-top: clamp(28px, 3.4vw, 56px);
+      width: clamp(140px, 15vw, 230px);
+      height: auto;
+      pointer-events: none;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1vw, 14px);
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border-radius: clamp(8px, 0.8vw, 12px);
+      border: 1px solid #f1f4fb;
+      box-shadow: 0 4px 16px rgba(50, 60, 100, 0.03);
+      overflow: hidden;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 8px 22px rgba(50, 60, 100, 0.06);
+      border-color: #e6ebf7;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: clamp(14px, 1.4vw, 20px) clamp(16px, 1.6vw, 24px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(13.5px, 1.15vw, 16.5px);
+      font-weight: 700;
+      color: #1f2636;
+      transition: padding 0.25s ease;
+    }
+
+    .faq-item.active .faq-question { padding-bottom: clamp(8px, 0.8vw, 12px); }
+
+    .faq-icon {
+      width: clamp(18px, 1.6vw, 24px);
+      height: clamp(18px, 1.6vw, 24px);
+      border-radius: 50%;
+      background: #f2f4fa;
+      color: #4f5669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(12px, 1.1vw, 16px);
+      font-weight: 600;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-left: clamp(10px, 1vw, 16px);
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 clamp(34px, 3.4vw, 52px) clamp(14px, 1.4vw, 20px) clamp(16px, 1.6vw, 24px);
+      font-size: clamp(12.5px, 1.05vw, 15px);
+      line-height: 1.7;
+      color: #8c95a8;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       BRAND CLOSING — SOAP SHINE
+       ============================================================ */
+    .brand-closing {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .brand-closing__top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .spark-icon {
+      width: clamp(20px, 2vw, 28px);
+      height: clamp(20px, 2vw, 28px);
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f0d77b 0%, #b8860b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+    }
+
+    .spark-icon svg { width: 58%; height: 58%; fill: #ffffff; }
+
+    .brand-closing__line {
+      flex: 1;
+      height: 1px;
+      background-color: #ececec;
+    }
+
+    .brand-nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      background-color: #fcfcfd;
+      border: 1px solid #ececec;
+      margin-top: 12px;
+    }
+
+    .brand-nav__item {
+      height: clamp(60px, 7.5vw, 116px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #6b7280;
+      font-size: clamp(11px, 1.05vw, 14px);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .brand-nav__item:hover {
+      background-color: #f7f7f9;
+      color: #b8860b;
+    }
+
+    .brand-nav__item--contact {
+      color: #b8860b;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      font-size: clamp(12px, 1.15vw, 16px);
+    }
+
+    .brand-nav__item--contact:hover {
+      background-color: #fbf7e8;
+      color: #8a6a00;
+    }
+
+    .brand-closing__hero {
+      position: relative;
+      padding: clamp(28px, 4vw, 44px) 0 clamp(32px, 4.5vw, 52px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .brand-wordmark {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 900;
+      font-size: clamp(40px, 11vw, 126px);
+      line-height: 1;
+      letter-spacing: -2px;
+      display: flex;
+      align-items: baseline;
+      user-select: none;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .brand-wordmark__soap { color: #dcdcdc; position: relative; }
+    .brand-wordmark__shine { color: #d4af37; position: relative; margin-left: 0.08em; }
+
+    .swash-a {
+      position: absolute;
+      left: 20%;
+      bottom: 12%;
+      width: 10%;
+      height: 55%;
+      pointer-events: none;
+    }
+
+    .swash-e {
+      position: absolute;
+      right: 0.5%;
+      top: 4%;
+      width: 11%;
+      height: 38%;
+      pointer-events: none;
+    }
+
+    .brand-closing__bar {
+      border-top: 1px solid #f0f0f3;
+      padding-top: clamp(16px, 2vw, 24px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: clamp(11px, 1vw, 13px);
+      color: #8c95a8;
+    }
+
+    .brand-copyright {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-shine-name {
+      color: #b8860b;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-footer-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 24px);
+    }
+
+    .brand-footer-links a {
+      color: #8c95a8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .brand-footer-links a:hover { color: #1c1c1c; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 900px) {
+      .benefit {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(20px, 5vw, 36px);
+      }
+
+      .benefit__text,
+      .benefit--flip .benefit__text { order: 1; }
+
+      .benefit__art,
+      .benefit--flip .benefit__art { order: 2; }
+
+      .benefit__text {
+        max-width: 68ch;
+        margin-inline: auto;
+      }
+
+      .blob-svg { max-width: clamp(280px, 50vw, 420px); }
+      .sec-shea .script-accent { margin-left: 0.6em; }
+
+      .community__subtitle { margin-bottom: clamp(24px, 4vw, 40px); }
+
+      .testimonial-layout {
+        flex-direction: column;
+        gap: clamp(24px, 4vw, 36px);
+        max-width: 560px;
+      }
+
+      .avatar-cluster { width: clamp(240px, 62vw, 340px); }
+      .slider-dots { display: none; }
+      .quote-card-wrapper { max-width: 100%; width: 100%; }
+
+      .faq-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(22px, 4vw, 36px);
+      }
+
+      .faq-illustration { display: none; }
+      .faq-subtitle { max-width: none; }
+      .faq-list { max-width: 100%; }
+    }
+
+    @media (max-width: 700px) {
+      .brand-nav__item { height: 56px; }
+
+      .brand-closing__bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .benefit__text { max-width: none; margin-inline: 0; }
+      .blob-svg { max-width: 280px; }
+      .body-copy { max-width: none; }
+      .testimonial-layout { max-width: 100%; }
+      .avatar-cluster { width: min(78vw, 320px); }
     }
   </style>
 </head>
@@ -209,7 +968,6 @@
     <div class="hero__scrim" aria-hidden="true"></div>
 
     <div class="logo-lockup">
-      <!-- 8-ray sparkle -->
       <div class="sparkle" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none">
           <line x1="50" y1="10" x2="50" y2="90"/>
@@ -219,11 +977,9 @@
         </svg>
       </div>
 
-      <!-- "Shine" wordmark with calligraphic swash S -->
       <h1 class="wordmark" aria-label="Shine">
         <span class="swash-s" aria-hidden="true">
           <svg viewBox="0 0 130 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- High-contrast calligraphic S with sweeping bottom-left swash -->
             <path d="
               M 102 34
               C 92 16, 66 8, 42 18
@@ -245,10 +1001,666 @@
         <span class="wordmark-rest">hine</span>
       </h1>
 
-      <!-- Subtitle kept; "Made in Australia" removed -->
       <p class="subtitle">Organic Skincare</p>
     </div>
   </main>
 
+  <section class="poster-section" id="poster" aria-label="Natural soap collection benefits">
+
+    <article class="poster">
+
+      <!-- Page header -->
+      <header class="poster-header">
+        <div class="brand">
+          <div class="dots-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <span>SHINE</span>
+        </div>
+        <!-- CONTACT US → opens WhatsApp chat with SHINE +251979409131 -->
+        <a href="https://wa.me/251979409131" class="contact" target="_blank" rel="noopener noreferrer" aria-label="Contact SHINE on WhatsApp">CONTACT US</a>
+      </header>
+
+      <!-- ROW 1: Shea Butter Soap -->
+      <section class="benefit sec-shea">
+        <div class="benefit__text">
+          <span class="script-accent">Shea</span>
+          <h2 class="heading-main">BUTTER SOAP</h2>
+          <h3 class="heading-sub">DEEP MOISTURE</h3>
+          <p class="body-copy">
+            Rich in fatty acids, shea butter softens skin and helps reduce dryness
+            while supporting the skin barrier. Regular use improves the feel of
+            rough areas such as elbows, knees and heels. Coconut and castor oils
+            add gentle cleansing and lather, and a well-formulated bar leaves skin
+            feeling comfortable rather than tight.
+          </p>
+          <p class="body-copy">
+            Moisturizing components help reduce moisture loss for a smoother, more
+            comfortable feel.
+          </p>
+        </div>
+
+        <div class="benefit__art">
+          <svg class="blob-svg" viewBox="0 0 335 302" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Shea butter soap">
+            <defs>
+              <linearGradient id="peachGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#fce0c8"/>
+                <stop offset="55%" stop-color="#f8caa4"/>
+                <stop offset="100%" stop-color="#f3be93"/>
+              </linearGradient>
+              <clipPath id="peachClip">
+                <path d="M 10 296 L 150 296 C 242 296, 324 252, 330 138 C 334 54, 286 2, 206 2 L 108 2 C 42 2, 2 52, 2 134 L 2 284 Q 2 296, 14 296 Z"/>
+              </clipPath>
+              <filter id="shadow1" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="3" dy="8" stdDeviation="6" flood-color="#9e6036" flood-opacity="0.22"/>
+              </filter>
+            </defs>
+            <path d="M 10 296 L 150 296 C 242 296, 324 252, 330 138 C 334 54, 286 2, 206 2 L 108 2 C 42 2, 2 52, 2 134 L 2 284 Q 2 296, 14 296 Z" fill="url(#peachGrad)" filter="url(#shadow1)"/>
+            <g clip-path="url(#peachClip)">
+              <image href="assets/shea%20butter%20soap.jpg" xlink:href="assets/shea%20butter%20soap.jpg"
+                     x="0" y="0" width="335" height="302"
+                     preserveAspectRatio="xMidYMid slice"/>
+              <rect width="335" height="302" fill="url(#peachGrad)" opacity="0.14"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ROW 2: Turmeric Glow Soap -->
+      <section class="benefit benefit--flip">
+        <div class="benefit__text">
+          <div class="foxpro-row">
+            <h2 class="heading-main">TURMERIC</h2>
+            <span class="script-accent">Glow</span>
+          </div>
+          <div class="subtitle-spaced">SOAP • BRIGHTENING CLEANSE</div>
+          <p class="body-copy">
+            Turmeric contains curcumin, valued for its antioxidant and soothing
+            properties. It helps improve the appearance of uneven skin tone and may
+            calm the look of irritated skin. The bar cleanses away dirt, sweat and
+            excess oil, helping oily skin feel balanced and fresh. Turmeric soap is
+            not a proven treatment for dark spots.
+          </p>
+          <p class="body-copy">
+            Antioxidants help protect skin against oxidative stress.
+          </p>
+        </div>
+
+        <div class="benefit__art">
+          <svg class="blob-svg" viewBox="0 0 272 308" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Turmeric soap bar">
+            <defs>
+              <linearGradient id="pinkGrad" x1="10%" y1="15%" x2="90%" y2="85%">
+                <stop offset="0%" stop-color="#fde0da"/>
+                <stop offset="50%" stop-color="#fbc7bc"/>
+                <stop offset="100%" stop-color="#f6b8ac"/>
+              </linearGradient>
+              <clipPath id="pinkClip">
+                <path d="M 0 14 Q 0 2, 14 2 L 258 2 Q 270 2, 270 14 L 270 132 C 270 236, 206 306, 96 306 L 0 306 Z"/>
+              </clipPath>
+              <filter id="shadow2" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="4" dy="8" stdDeviation="5" flood-color="#a65e54" flood-opacity="0.25"/>
+              </filter>
+            </defs>
+            <path d="M 0 14 Q 0 2, 14 2 L 258 2 Q 270 2, 270 14 L 270 132 C 270 236, 206 306, 96 306 L 0 306 Z" fill="url(#pinkGrad)" filter="url(#shadow2)"/>
+            <g clip-path="url(#pinkClip)">
+              <image href="assets/turmenitc%20soap.jpg" xlink:href="assets/turmenitc%20soap.jpg"
+                     x="0" y="0" width="272" height="308"
+                     preserveAspectRatio="xMidYMid slice"/>
+              <rect width="272" height="308" fill="url(#pinkGrad)" opacity="0.14"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ROW 3: Coffee Soap Bar -->
+      <section class="benefit sec-coffee">
+        <div class="benefit__text">
+          <span class="script-accent">Coffee</span>
+          <h2 class="heading-main">SOAP BAR</h2>
+          <h3 class="heading-sub">GENTLE EXFOLIATION</h3>
+          <p class="body-copy">
+            Ground coffee acts as a natural exfoliant, lifting away dead skin cells
+            for smoother-looking skin. It cleanses dirt, excess oil and everyday
+            impurities while coconut and castor oils help reduce dryness.
+            Antioxidants in coffee help protect against oxidative stress, and
+            gentle exfoliation refreshes dull-looking skin.
+          </p>
+          <p class="body-copy">
+            Designed for gentle exfoliation and all skin types.
+          </p>
+          <div class="order-now">
+            <span>ORDER NOW</span>
+            <span class="order-line" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="benefit__art">
+          <svg class="blob-svg" viewBox="0 0 315 325" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Coffee soap bar">
+            <defs>
+              <linearGradient id="purpleGrad" x1="12%" y1="12%" x2="88%" y2="88%">
+                <stop offset="0%" stop-color="#cfc0eb"/>
+                <stop offset="55%" stop-color="#c2b1e3"/>
+                <stop offset="100%" stop-color="#b5a2db"/>
+              </linearGradient>
+              <clipPath id="purpleClip">
+                <path d="M 12 312 L 152 312 C 244 312, 312 266, 312 176 L 312 14 Q 312 2, 300 2 L 146 2 C 52 2, 2 54, 2 144 L 2 300 Q 2 312, 14 312 Z"/>
+              </clipPath>
+              <filter id="shadow3" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="4" dy="9" stdDeviation="6" flood-color="#49356c" flood-opacity="0.28"/>
+              </filter>
+            </defs>
+            <path d="M 12 312 L 152 312 C 244 312, 312 266, 312 176 L 312 14 Q 312 2, 300 2 L 146 2 C 52 2, 2 54, 2 144 L 2 300 Q 2 312, 14 312 Z" fill="url(#purpleGrad)" filter="url(#shadow3)"/>
+            <g clip-path="url(#purpleClip)">
+              <image href="assets/coffee%20soap.jpg" xlink:href="assets/coffee%20soap.jpg"
+                     x="0" y="0" width="315" height="325"
+                     preserveAspectRatio="xMidYMid slice"/>
+              <rect width="315" height="325" fill="url(#purpleGrad)" opacity="0.14"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- COMMUNITY: Stories + FAQ -->
+      <section class="community" aria-label="Customer stories and frequently asked questions">
+
+        <div class="testimonial-scroller" id="testimonialScroller">
+          <div class="community__testimonials">
+            <h2 class="community__title">What Our Customers Say</h2>
+            <p class="community__subtitle">
+              Discover authentic stories from our community across Ethiopia—scroll through the portraits or click any customer to read their experience with our natural handmade skincare.
+            </p>
+
+            <div class="testimonial-layout">
+              <div class="avatar-cluster" id="avatarCluster">
+                <div class="avatar-main-ring">
+                  <div class="avatar-main" id="mainAvatar" title="Click to view next customer">
+                    <img id="mainAvatarImg" src="" alt="Featured Ethiopian Customer">
+                  </div>
+                </div>
+                <div class="avatar-mini mini-1" data-index="1" title="Dawit Tesfaye"><img src="" alt="Dawit Tesfaye"></div>
+                <div class="avatar-mini mini-2" data-index="2" title="Hana Girma"><img src="" alt="Hana Girma"></div>
+                <div class="avatar-mini mini-3" data-index="3" title="Yonas Alemu"><img src="" alt="Yonas Alemu"></div>
+                <div class="avatar-mini mini-4" data-index="4" title="Bethlehem Tadesse"><img src="" alt="Bethlehem Tadesse"></div>
+                <div class="avatar-mini mini-5" data-index="5" title="Abel Kebede"><img src="" alt="Abel Kebede"></div>
+              </div>
+
+              <div class="slider-dots" id="sliderDots" aria-label="Customer slides">
+                <span class="active" data-index="0"></span>
+                <span data-index="1"></span>
+                <span data-index="2"></span>
+                <span data-index="3"></span>
+                <span data-index="4"></span>
+                <span data-index="5"></span>
+              </div>
+
+              <div class="quote-card-wrapper">
+                <svg class="quote-mark" viewBox="0 0 52 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.5 4C5.2 8.4 1.5 15.6 1.5 24.2C1.5 33.4 7.2 39 14.8 39C20.8 39 25.2 34.8 25.2 29.1C25.2 23.6 21.3 19.8 16.2 19.8C15.1 19.8 14.1 20 13.4 20.3C14.2 14.2 18.1 8.8 23.4 5.4L11.5 4ZM36.8 4C30.5 8.4 26.8 15.6 26.8 24.2C26.8 33.4 32.5 39 40.1 39C46.1 39 50.5 34.8 50.5 29.1C50.5 23.6 46.6 19.8 41.5 19.8C40.4 19.8 39.4 20 38.7 20.3C39.5 14.2 43.4 8.8 48.7 5.4L36.8 4Z" fill="#D4AF37"/>
+                </svg>
+
+                <div class="quote-card" id="quoteCard">
+                  <div class="customer-name" id="customerName">Selamawit Bekele</div>
+                  <div class="customer-role" id="customerRole">Influencer, Addis Ababa</div>
+                  <p class="customer-text" id="customerText">
+                    The natural skincare routine completely transformed my skin in just two weeks. Living in Addis Ababa, this blend of pure Ethiopian honey and shea butter feels like home—gentle, authentic, and deeply nourishing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="faq-section">
+          <div class="faq-left">
+            <h2 class="faq-title">Frequently<br>asked questions</h2>
+            <p class="faq-subtitle">
+              Explore the most common questions our customers ask about our natural ingredients, skin-friendly formulas, and delivery options. Click any question on the right to view its full answer immediately.
+            </p>
+
+            <svg class="faq-illustration" viewBox="0 0 190 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="96" cy="78" r="44" stroke="#d5dced" stroke-width="1"/>
+              <circle cx="96" cy="78" r="28" stroke="#dfe5f2" stroke-width="1" stroke-dasharray="4 4"/>
+              <path d="M14 148 C26 122, 42 98, 68 86 C82 80, 98 79, 112 74 C120 71, 126 66, 130 62 C132 60, 135 62, 132 67 C126 76, 116 82, 104 86 C90 91, 76 95, 68 108 C60 121, 52 136, 46 150" stroke="#9aa4bc" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M46 150 C56 132, 70 114, 86 104 C98 96, 114 92, 126 86 C132 83, 136 80, 138 77 C140 75, 142 78, 138 82 C130 90, 116 96, 102 101" stroke="#9aa4bc" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M82 86 C88 68, 94 52, 100 38" stroke="#7d88a3" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M94 82 C102 64, 110 48, 118 36" stroke="#7d88a3" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M106 78 C116 64, 126 52, 136 42" stroke="#7d88a3" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M118 74 C128 65, 138 56, 148 49" stroke="#7d88a3" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M98 42 C96 36, 99 31, 103 33 C106 35, 103 40, 98 42 Z" fill="#8d97b0"/>
+              <path d="M116 40 C115 34, 119 29, 123 31 C126 33, 122 38, 116 40 Z" fill="#8d97b0"/>
+              <path d="M134 46 C134 40, 138 36, 142 38 C145 40, 140 45, 134 46 Z" fill="#8d97b0"/>
+              <path d="M146 53 C146 48, 150 44, 153 46 C156 48, 151 52, 146 53 Z" fill="#8d97b0"/>
+            </svg>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item active">
+              <button class="faq-question" type="button" aria-expanded="true">
+                <span>Are your soaps suitable for sensitive skin?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Yes, our soaps are handcrafted with gentle, natural plant oils and soothing essential oils that are free from harsh sulfates and synthetic dyes, making them ideal for sensitive skin types.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>Do you offer international shipping?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Yes! We ship locally across Ethiopia and internationally to over 40 countries. Orders typically arrive within 3–7 business days locally and 7–14 days internationally.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>What ingredients do you use in your soaps?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  We use cold-pressed olive oil, organic coconut oil, shea butter, Ethiopian honey, castor oil, and pure botanical essential oils—never palm oil, parabens, or artificial fragrances.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>How long does each bar of soap last?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  With daily use, a single 120g bar lasts approximately 4 to 6 weeks when kept dry on a draining soap dish between washes.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>Are your soaps vegan and cruelty-free?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Absolutely. All of our plant-based bars are 100% vegan, cruelty-free, and never tested on animals at any stage of production.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>Can I use your soaps on my face?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Yes, our ultra-gentle honey, oatmeal, and chamomile bars are specifically balanced for facial skin, though we always recommend a quick patch test first.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="poster-footer">NATURAL SOAP COLLECTION</footer>
+
+      <!-- BRAND CLOSING: SOAP SHINE -->
+      <section class="brand-closing" aria-label="Soap Shine">
+        <div class="brand-closing__top">
+          <div class="spark-icon" aria-label="Shine Icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+            </svg>
+          </div>
+          <div class="brand-closing__line"></div>
+        </div>
+
+        <!-- Contact CTA — opens WhatsApp chat with SHINE +251979409131 -->
+        <nav class="brand-nav">
+          <a href="https://wa.me/251979409131" class="brand-nav__item brand-nav__item--contact" target="_blank" rel="noopener noreferrer">SHINE +251979409131</a>
+        </nav>
+
+        <div class="brand-closing__hero">
+          <div class="brand-wordmark">
+            <span class="brand-wordmark__soap">SOAP</span><span class="brand-wordmark__shine">SHINE</span>
+
+            <svg class="swash-a" viewBox="0 0 60 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M42 18 C20 28, 18 52, 34 62 C46 70, 56 56, 48 46 C42 38, 26 44, 28 60 C30 74, 46 82, 58 86" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M38 22 C18 32, 18 52, 33 61" stroke="#bdbdbd" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <svg class="swash-e" viewBox="0 0 90 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 14 C8 24, 14 44, 34 42 C52 40, 66 18, 86 16" stroke="#d4af37" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M70 8 L88 16 L74 26" stroke="#d4af37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="brand-closing__bar">
+          <div class="brand-copyright">
+            <span>© 2024 Copyright.</span>
+            <span class="brand-shine-name">Shine</span>
+            <span>All Rights Reserved.</span>
+          </div>
+          <div class="brand-footer-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </section>
+
+  <script>
+    const customers = [
+      {
+        name: "Selamawit Bekele",
+        role: "Influencer, Addis Ababa",
+        text: "The natural skincare routine completely transformed my skin in just two weeks. Living in Addis Ababa, this blend of pure Ethiopian honey and shea butter feels like home—gentle, authentic, and deeply nourishing.",
+        skin: "#8d5524", skinLight: "#b87b4c", skinDark: "#603718",
+        bg1: "#f6e5d3", bg2: "#e6c4a6", garment: "#ffffff", garmentAccent: "#d48c46",
+        hairStyle: "habesha_braids"
+      },
+      {
+        name: "Dawit Tesfaye",
+        role: "Skincare Enthusiast, Bahir Dar",
+        text: "Finding clean, chemical-free products that suit my daily routine has never been easier. Every bar lathers richly without stripping moisture, and the earthy aroma is simply refreshing.",
+        skin: "#6b3e26", skinLight: "#96603c", skinDark: "#472615",
+        bg1: "#dce7f2", bg2: "#b9cfe4", garment: "#2f4858", garmentAccent: "#e0a96d",
+        hairStyle: "short_curls"
+      },
+      {
+        name: "Hana Girma",
+        role: "Holistic Esthetician, Addis Ababa",
+        text: "As an esthetician, I recommend these handcrafted soaps to clients with sensitive skin. The cold-pressed oils and botanical extracts leave the skin barrier balanced and glowing.",
+        skin: "#754325", skinLight: "#a36945", skinDark: "#4e2913",
+        bg1: "#eadff5", bg2: "#cfbae6", garment: "#476a4e", garmentAccent: "#f2d388",
+        hairStyle: "afro_puff"
+      },
+      {
+        name: "Yonas Alemu",
+        role: "Product Designer, Hawassa",
+        text: "The attention to detail in both the formula and eco-friendly packaging is remarkable. It proves that modern Ethiopian craftsmanship can lead the way in sustainable wellness.",
+        skin: "#7d4a29", skinLight: "#ad724b", skinDark: "#522d16",
+        bg1: "#f2e6d8", bg2: "#d9bfa3", garment: "#3b4d61", garmentAccent: "#c99b68",
+        hairStyle: "fade_top"
+      },
+      {
+        name: "Bethlehem Tadesse",
+        role: "Wellness Blogger, Gondar",
+        text: "From the rich coffee-infused scrub to the calming chamomile bars, each product feels thoughtfully made. My evening self-care ritual has never felt this luxurious.",
+        skin: "#9a6239", skinLight: "#c68b5e", skinDark: "#6b3e1f",
+        bg1: "#fce6e2", bg2: "#ecc0b8", garment: "#fbfaf8", garmentAccent: "#c88a3b",
+        hairStyle: "headwrap"
+      },
+      {
+        name: "Abel Kebede",
+        role: "Natural Spa Founder, Mekelle",
+        text: "We switched our entire boutique spa line to these natural soaps. Guests constantly praise how soft and hydrated their skin feels after every single treatment.",
+        skin: "#66391f", skinLight: "#8f5938", skinDark: "#422210",
+        bg1: "#e2efe6", bg2: "#bfd9c7", garment: "#d8cfc2", garmentAccent: "#7a5230",
+        hairStyle: "textured_crop"
+      }
+    ];
+
+    function buildEthiopianPortrait(c) {
+      let hairAndAccessories = "";
+
+      if (c.hairStyle === "habesha_braids") {
+        hairAndAccessories = `
+          <path d="M78 165 C65 115, 85 68, 160 68 C235 68, 255 115, 242 165 C235 130, 218 108, 198 105 C180 90, 140 90, 122 105 C102 108, 85 130, 78 165 Z" fill="#1e1410"/>
+          <path d="M95 112 C82 145, 86 185, 96 212" stroke="#1e1410" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M225 112 C238 145, 234 185, 224 212" stroke="#1e1410" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M112 92 Q160 78 208 92" stroke="#e4b34b" stroke-width="4" fill="none" stroke-dasharray="6 4"/>
+          <circle cx="96" cy="188" r="5" fill="#e8b948"/>
+          <circle cx="224" cy="188" r="5" fill="#e8b948"/>
+          <path d="M105 236 Q160 272 215 236 L238 300 L82 300 Z" fill="#ffffff"/>
+          <path d="M112 242 Q160 268 208 242" stroke="${c.garmentAccent}" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+        `;
+      } else if (c.hairStyle === "short_curls") {
+        hairAndAccessories = `
+          <path d="M92 132 C88 88, 122 66, 160 66 C198 66, 232 88, 228 132 C222 104, 196 92, 160 92 C124 92, 98 104, 92 132 Z" fill="#1b1310"/>
+          <circle cx="105" cy="92" r="14" fill="#1b1310"/>
+          <circle cx="130" cy="76" r="16" fill="#1b1310"/>
+          <circle cx="160" cy="70" r="17" fill="#1b1310"/>
+          <circle cx="190" cy="76" r="16" fill="#1b1310"/>
+          <circle cx="215" cy="92" r="14" fill="#1b1310"/>
+          <path d="M125 202 Q160 228 195 202 Q180 222 160 222 Q140 222 125 202 Z" fill="#1b1310" opacity="0.75"/>
+          <path d="M102 236 L160 268 L218 236 L238 300 L82 300 Z" fill="${c.garment}"/>
+          <path d="M136 246 L160 274 L184 246" stroke="${c.garmentAccent}" stroke-width="3" fill="none"/>
+        `;
+      } else if (c.hairStyle === "afro_puff") {
+        hairAndAccessories = `
+          <circle cx="160" cy="118" r="78" fill="#1a120f"/>
+          <circle cx="98" cy="145" r="34" fill="#1a120f"/>
+          <circle cx="222" cy="145" r="34" fill="#1a120f"/>
+          <circle cx="160" cy="148" r="58" fill="${c.skin}"/>
+          <circle cx="94" cy="192" r="10" stroke="#eab949" stroke-width="3.5" fill="none"/>
+          <circle cx="226" cy="192" r="10" stroke="#eab949" stroke-width="3.5" fill="none"/>
+          <path d="M100 236 Q160 268 220 236 L242 300 L78 300 Z" fill="${c.garment}"/>
+          <path d="M122 246 Q160 268 198 246" stroke="${c.garmentAccent}" stroke-width="4" fill="none"/>
+        `;
+      } else if (c.hairStyle === "fade_top") {
+        hairAndAccessories = `
+          <path d="M96 128 C94 88, 124 68, 160 68 C196 68, 226 88, 224 128 C216 102, 192 92, 160 92 C128 92, 104 102, 96 128 Z" fill="#16100e"/>
+          <path d="M108 82 C128 68, 192 68, 212 82" stroke="#16100e" stroke-width="14" stroke-linecap="round"/>
+          <path d="M100 236 L160 270 L220 236 L242 300 L78 300 Z" fill="${c.garment}"/>
+          <path d="M126 244 L160 276 L194 244" stroke="${c.garmentAccent}" stroke-width="3.5" fill="none"/>
+        `;
+      } else if (c.hairStyle === "headwrap") {
+        hairAndAccessories = `
+          <path d="M84 118 C92 64, 136 50, 166 50 C196 50, 232 68, 236 122 C222 96, 196 86, 160 86 C124 86, 98 96, 84 118 Z" fill="#faf6ef"/>
+          <path d="M88 112 Q160 76 232 112" stroke="${c.garmentAccent}" stroke-width="5" fill="none"/>
+          <path d="M96 95 Q160 62 224 95" stroke="#d9b36c" stroke-width="2.5" fill="none"/>
+          <path d="M102 236 Q160 274 218 236 L240 300 L80 300 Z" fill="#ffffff"/>
+          <path d="M110 242 Q160 268 210 242" stroke="${c.garmentAccent}" stroke-width="3.5" fill="none" stroke-dasharray="6 4"/>
+        `;
+      } else {
+        hairAndAccessories = `
+          <path d="M94 126 C92 86, 124 66, 160 66 C196 66, 228 86, 226 126 C218 98, 192 88, 160 88 C128 88, 102 98, 94 126 Z" fill="#18110e"/>
+          <path d="M104 236 L160 268 L216 236 L238 300 L82 300 Z" fill="${c.garment}"/>
+          <path d="M132 246 L160 272 L188 246" stroke="${c.garmentAccent}" stroke-width="3" fill="none"/>
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="42%" r="65%">
+              <stop offset="0%" stop-color="${c.bg1}"/>
+              <stop offset="100%" stop-color="${c.bg2}"/>
+            </radialGradient>
+            <radialGradient id="skinGrad" cx="45%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="${c.skinLight}"/>
+              <stop offset="65%" stop-color="${c.skin}"/>
+              <stop offset="100%" stop-color="${c.skinDark}"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="320" fill="url(#bgGrad)"/>
+          ${hairAndAccessories}
+          <rect x="136" y="204" width="48" height="44" rx="16" fill="${c.skinDark}"/>
+          <ellipse cx="104" cy="162" rx="11" ry="18" fill="${c.skin}" transform="rotate(-8 104 162)"/>
+          <ellipse cx="216" cy="162" rx="11" ry="18" fill="${c.skin}" transform="rotate(8 216 162)"/>
+          <path d="M108 134 C108 92, 130 78, 160 78 C190 78, 212 92, 212 134 C212 182, 190 218, 160 220 C130 218, 108 182, 108 134 Z" fill="url(#skinGrad)"/>
+          <ellipse cx="130" cy="166" rx="14" ry="8" fill="#d96b52" opacity="0.22"/>
+          <ellipse cx="190" cy="166" rx="14" ry="8" fill="#d96b52" opacity="0.22"/>
+          <path d="M122 134 Q134 127 147 132" stroke="#1c120e" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M173 132 Q186 127 198 134" stroke="#1c120e" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <ellipse cx="135" cy="146" rx="8.5" ry="5.5" fill="#ffffff"/>
+          <circle cx="135" cy="146" r="4.8" fill="#2b170e"/>
+          <circle cx="133.5" cy="144.5" r="1.4" fill="#ffffff"/>
+          <ellipse cx="185" cy="146" rx="8.5" ry="5.5" fill="#ffffff"/>
+          <circle cx="185" cy="146" r="4.8" fill="#2b170e"/>
+          <circle cx="183.5" cy="144.5" r="1.4" fill="#ffffff"/>
+          <path d="M160 146 L156 169 Q160 174 164 169" stroke="${c.skinDark}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M143 186 Q160 198 177 186" stroke="#7a2e22" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M148 188 Q160 196 172 188" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M90 248 Q160 224 230 248 L250 320 L70 320 Z" fill="${c.garment}"/>
+          <path d="M114 236 Q160 266 206 236" stroke="${c.garmentAccent}" stroke-width="4" fill="none"/>
+        </svg>
+      `;
+
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg.trim());
+    }
+
+    const mainAvatarImg = document.getElementById('mainAvatarImg');
+    const miniAvatars = Array.from(document.querySelectorAll('.avatar-mini'));
+    const dotElements = Array.from(document.querySelectorAll('#sliderDots span'));
+
+    let slotOrder = [0, 1, 2, 3, 4, 5];
+    let activeCustomerIndex = 0;
+    let quoteTimer = null;
+    const portraitURIs = customers.map(c => buildEthiopianPortrait(c));
+
+    function renderAvatars(newMainIndex) {
+      activeCustomerIndex = newMainIndex;
+
+      const currentSlotPos = slotOrder.indexOf(newMainIndex);
+      if (currentSlotPos > 0) {
+        const temp = slotOrder[0];
+        slotOrder[0] = slotOrder[currentSlotPos];
+        slotOrder[currentSlotPos] = temp;
+      }
+
+      const mainCustomerIdx = slotOrder[0];
+      mainAvatarImg.src = portraitURIs[mainCustomerIdx];
+      mainAvatarImg.alt = customers[mainCustomerIdx].name;
+
+      miniAvatars.forEach((el, idx) => {
+        const customerIdx = slotOrder[idx + 1];
+        const img = el.querySelector('img');
+        img.src = portraitURIs[customerIdx];
+        img.alt = customers[customerIdx].name;
+        el.title = customers[customerIdx].name;
+        el.dataset.index = customerIdx;
+        el.classList.toggle('active-mini', customerIdx === activeCustomerIndex);
+      });
+
+      dotElements.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeCustomerIndex);
+      });
+
+      const quoteCard = document.getElementById('quoteCard');
+      quoteCard.classList.add('switching');
+
+      clearTimeout(quoteTimer);
+      quoteTimer = setTimeout(() => {
+        const c = customers[activeCustomerIndex];
+        document.getElementById('customerName').textContent = c.name;
+        document.getElementById('customerRole').textContent = c.role;
+        document.getElementById('customerText').textContent = c.text;
+        quoteCard.classList.remove('switching');
+      }, 160);
+    }
+
+    miniAvatars.forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = Number(el.dataset.index);
+        renderAvatars(idx);
+      });
+    });
+
+    document.getElementById('mainAvatar').addEventListener('click', () => {
+      const nextIdx = (activeCustomerIndex + 1) % customers.length;
+      renderAvatars(nextIdx);
+    });
+
+    dotElements.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.index);
+        renderAvatars(idx);
+      });
+    });
+
+    renderAvatars(0);
+
+    /* ---------- Scroll-driven testimonial switching (desktop only) ---------- */
+    (function initScrollTestimonial() {
+      const scroller = document.getElementById('testimonialScroller');
+      if (!scroller) return;
+
+      const mqDesktop = window.matchMedia('(min-width: 901px)');
+      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      document.documentElement.style.setProperty('--testimonial-steps', customers.length);
+
+      let lastScrollIndex = activeCustomerIndex;
+      let ticking = false;
+
+      function computeIndex() {
+        const rect = scroller.getBoundingClientRect();
+        const scrollable = scroller.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return 0;
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+        return Math.min(customers.length - 1, Math.floor(progress * customers.length));
+      }
+
+      function update() {
+        if (!mqDesktop.matches || mqReduced.matches) return;
+        const idx = computeIndex();
+        if (idx !== lastScrollIndex) {
+          lastScrollIndex = idx;
+          renderAvatars(idx);
+        }
+      }
+
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          update();
+          ticking = false;
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+
+      update();
+    })();
+
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    function setAnswerHeight(item) {
+      const answer = item.querySelector('.faq-answer');
+      const inner = item.querySelector('.faq-answer-inner');
+      if (item.classList.contains('active')) {
+        answer.style.maxHeight = inner.scrollHeight + 'px';
+      } else {
+        answer.style.maxHeight = '0px';
+      }
+    }
+
+    faqItems.forEach(item => {
+      setAnswerHeight(item);
+
+      const button = item.querySelector('.faq-question');
+      button.addEventListener('click', () => {
+        const isAlreadyOpen = item.classList.contains('active');
+
+        faqItems.forEach(other => {
+          other.classList.remove('active');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-answer').style.maxHeight = '0px';
+        });
+
+        if (!isAlreadyOpen) {
+          item.classList.add('active');
+          button.setAttribute('aria-expanded', 'true');
+          setAnswerHeight(item);
+        }
+      });
+    });
+  </script>
 </body>
 </html>

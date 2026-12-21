@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shine — Organic Skincare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Transparency level of the text (0 = invisible, 1 = solid white) */
+      --text-alpha: 0.62;
+      --text-color: rgba(255, 255, 255, var(--text-alpha));
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      /* Dark canvas shows while the video loads or if it cannot play */
+      background-color: #141414;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Full-screen video hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 45%, #3b251b 0%, #141414 72%);
+    }
+
+    .hero__video {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+
+    /* Soft cinematic shading keeps the translucent wordmark legible */
+    .hero__scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(12, 8, 6, 0.38) 0%,
+          rgba(12, 8, 6, 0.10) 28%,
+          rgba(12, 8, 6, 0.26) 62%,
+          rgba(12, 8, 6, 0.68) 100%
+        ),
+        radial-gradient(
+          ellipse 68% 52% at 50% 50%,
+          rgba(10, 7, 5, 0.34) 0%,
+          rgba(10, 7, 5, 0.14) 58%,
+          rgba(10, 7, 5, 0.02) 100%
+        );
+    }
+
+    /* Transparent logo container — no background image or card fill */
+    .logo-lockup {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+      padding: 20px 28px;
+    }
+
+    /* 8-ray sparkle icon matching the reference image */
+    .sparkle {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 6px;
+      color: var(--text-color);
+      filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.22));
+    }
+
+    .sparkle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      stroke: currentColor;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+    }
+
+    /* Wordmark: calligraphic swash S + wide high-contrast serif "hine" */
+    .wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      color: var(--text-color);
+      line-height: 0.92;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 2px 22px rgba(0, 0, 0, 0.24));
+    }
+
+    /* Custom calligraphic swash capital S (mimics the Amora capital A loop) */
+    .swash-s {
+      width: 0.72em;
+      height: 1.12em;
+      font-size: clamp(64px, 14vw, 124px);
+      margin-right: -0.04em;
+      transform: translateY(0.08em);
+      flex-shrink: 0;
+    }
+
+    .swash-s svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .swash-s path {
+      fill: currentColor;
+    }
+
+    /* "hine" in high-contrast wide serif */
+    .wordmark-rest {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(64px, 14vw, 124px);
+      letter-spacing: -0.025em;
+      color: var(--text-color);
+      /* Slight optical widening to match the broad Amora letterforms */
+      display: inline-block;
+      transform: scaleX(1.06);
+      transform-origin: left bottom;
+      padding-right: 0.06em;
+    }
+
+    /* "ORGANIC SKINCARE" subtitle */
+    .subtitle {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: clamp(10px, 1.8vw, 14px);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-color);
+      padding-left: 0.28em; /* optical centering for letter spacing */
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    @media (max-width: 600px) {
+      .hero__video {
+        object-position: center 40%;
+      }
+
+      .hero__scrim {
+        background:
+          linear-gradient(
+            180deg,
+            rgba(12, 8, 6, 0.40) 0%,
+            rgba(12, 8, 6, 0.16) 30%,
+            rgba(12, 8, 6, 0.32) 60%,
+            rgba(12, 8, 6, 0.70) 100%
+          ),
+          radial-gradient(
+            ellipse 88% 42% at 50% 50%,
+            rgba(10, 7, 5, 0.36) 0%,
+            rgba(10, 7, 5, 0.16) 62%,
+            rgba(10, 7, 5, 0.02) 100%
+          );
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="hero">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source src="assets/landing%20video.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="logo-lockup">
+      <!-- 8-ray sparkle -->
+      <div class="sparkle" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <line x1="50" y1="10" x2="50" y2="90"/>
+          <line x1="10" y1="50" x2="90" y2="50"/>
+          <line x1="21.7" y1="21.7" x2="78.3" y2="78.3"/>
+          <line x1="78.3" y1="21.7" x2="21.7" y2="78.3"/>
+        </svg>
+      </div>
+
+      <!-- "Shine" wordmark with calligraphic swash S -->
+      <h1 class="wordmark" aria-label="Shine">
+        <span class="swash-s" aria-hidden="true">
+          <svg viewBox="0 0 130 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- High-contrast calligraphic S with sweeping bottom-left swash -->
+            <path d="
+              M 102 34
+              C 92 16, 66 8, 42 18
+              C 16 30, 10 62, 32 82
+              C 54 102, 92 110, 96 140
+              C 100 168, 70 178, 38 172
+              C 18 168, 4 160, 3 146
+              C 2 138, 12 135, 17 144
+              C 22 154, 36 160, 54 162
+              C 76 164, 86 150, 82 132
+              C 77 112, 44 102, 26 82
+              C 9 63, 14 40, 38 30
+              C 56 22, 76 26, 84 44
+              C 88 52, 96 48, 102 34
+              Z
+            "/>
+          </svg>
+        </span>
+        <span class="wordmark-rest">hine</span>
+      </h1>
+
+      <!-- Subtitle kept; "Made in Australia" removed -->
+      <p class="subtitle">Organic Skincare</p>
+    </div>
+  </main>
+
+</body>
+</html>
